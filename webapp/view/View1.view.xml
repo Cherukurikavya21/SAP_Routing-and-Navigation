@@ -1,0 +1,17 @@
+<mvc:View controllerName="example.routing.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+        <List 
+            id="idProducts"
+            headerText="Products"  
+            items="{/Products}">
+            <items>
+                <ObjectListItem id="_IDGenObjectListItem"
+                 type="Active"
+                    title="{Name}"
+                    press="onItemPress"/>
+            </items>
+        </List>
+    </Page>
+</mvc:View>

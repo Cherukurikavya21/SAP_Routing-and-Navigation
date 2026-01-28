@@ -1,0 +1,41 @@
+<mvc:View
+  controllerName="example.routing.controller.Detail"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:form="sap.ui.layout.form"
+  displayBlock="true">
+
+  <Page id="_IDGenPage" title="Product Details"
+        showNavButton="true"
+        navButtonPress="onNavBack">
+    <content>
+
+     
+      <form:SimpleForm
+        id="productForm"
+        editable="false"
+        layout="ResponsiveGridLayout"
+        class="sapUiSmallMarginTop">
+
+        <form:content>
+          <Label id="_IDGenLabel" text="Product ID" />
+          <Input id="_IDGenInput" value="{ID}" />
+
+          <Label id="_IDGenLabel1" text="Price" />
+          <Input id="_IDGenInput1" value="{Price}" />
+
+          <Label id="_IDGenLabel2" text="Rating" />
+          <Input id="_IDGenInput2" value="{Rating}" />
+
+          <Label id="_IDGenLabel3" text="Description" />
+          <Input id="_IDGenInput3" value="{Description}" />
+
+
+        </form:content>
+      </form:SimpleForm>
+    </content>
+
+    
+  </Page>
+</mvc:View>

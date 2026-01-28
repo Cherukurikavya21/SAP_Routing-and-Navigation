@@ -1,0 +1,130 @@
+{
+  "_version": "1.81.0",
+  "sap.app": {
+    "id": "example.routing",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.20.1",
+      "toolsId": "66a56a18-9727-453f-ab98-83f7e2981ffc"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/V2/(S(amm3zggsoxc5guffi2druaxm))/OData/OData.svc/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.143.2",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "example.routing.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "example.routing.view",
+        "async": true,
+        "clearControlAggregation": false,
+        "viewPath": "example.routing.view"
+      },
+      "routes": [
+        {
+          "name": "RouteView1",
+          "pattern":"",
+          "target": [
+            "TargetView1"
+          ]
+        },
+        {
+          "pattern": "detail/{productID}",
+          "name": "detail",
+          "target": "detail"
+        }
+      ],
+      "targets": {
+        "TargetView1": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "id": "View1",
+          "name": "View1",
+          "viewLevel": 1
+        },
+          "detail":{
+            "viewType": "XML",
+            "viewName": "Detail",
+            "id": "Detail1",
+            "viewLevel": 2
+          }
+        }
+      },
+    "rootView": {
+      "viewName": "example.routing.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}
